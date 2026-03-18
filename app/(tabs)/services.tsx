@@ -1,5 +1,6 @@
-import { ScrollView, View, Text, Alert } from 'react-native';
+import { ScrollView, View, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 import ServiceCard from '@/components/tcell/ServiceCard';
 
 const GRID_SERVICES = [
@@ -19,9 +20,10 @@ for (let i = 0; i < GRID_SERVICES.length; i += 2) {
 }
 
 export default function ServicesScreen() {
+  const router = useRouter();
+
   const handleTpass = () => {
-    // TODO: navigate to WebView with TPASS frontend
-    Alert.alert('TPASS', 'WebView будет подключён позже');
+    router.push('/tpass');
   };
 
   return (
